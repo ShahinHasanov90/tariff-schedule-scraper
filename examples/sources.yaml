@@ -1,0 +1,18 @@
+user_agent: "tariff-schedule-scraper/0.1 (+contact: admin@example.org)"
+rate_limit_per_sec: 0.5
+request_timeout_s: 30.0
+
+sources:
+  - id: "example-html"
+    kind: "html_table"
+    url: "https://customs.example.gov.xx/schedule"
+    table_selector: "table.tariff"
+
+  - id: "example-pdf"
+    kind: "pdf_table"
+    url: "https://customs.example.gov.xx/supplement.pdf"
+
+  - id: "example-json"
+    kind: "json_feed"
+    url: "https://customs.example.gov.xx/api/tariff"
+    row_path: "data.items"
